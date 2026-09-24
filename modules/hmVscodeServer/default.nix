@@ -19,6 +19,7 @@ in {
       unstable.nixd
       unstable.nil
       alejandra
+      mcp-nixos
     ];
 
     programs.vscode = {
