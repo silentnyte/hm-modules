@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-25.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nvf = {
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -14,8 +18,9 @@
   };
 
   outputs = {
+    self,
     nixpkgs,
-    # nixpkgs-unstable,
+    home-manager,
     nvf,
     quadlet-nix,
     ...
@@ -34,6 +39,18 @@
         quadlet-nix.homeManagerModules.quadlet
         ./modules/default.nix
       ];
+    };
+
+    homeConfigurations.ci = home-manager.lib.homeManagerConfiguration {
+      pkgs = nixpkgs.legacyPackages."x86_64-linux";
+      modules = [
+        self.homeManagerModules.default
+        ./tests/ci.nix
+      ];
+    };
+
+    checks.x86_64-linux = {
+      ci-eval = self.homeConfigurations.ci.activationPackage;
     };
 
     # Formatter
