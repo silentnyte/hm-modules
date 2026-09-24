@@ -2,7 +2,7 @@
 
 Custom Home Manager modules for user-level configurations (shells, editors, git, vscode, etc.) in the `nix-platform` ecosystem.
 
-See the [nix-platform README](../nix-platform/README.md) for how this fits into the overall system.
+See the [nix-platform README](../README.md) for how this fits into the overall system.
 
 ---
 
@@ -21,6 +21,7 @@ See the [nix-platform README](../nix-platform/README.md) for how this fits into 
 
 Custom Home Manager modules are located under `modules/` and exported via `homeManagerModules.default`:
 
+- **hmDbBackup**: Automated periodic database backup and retention for containerized databases (PostgreSQL, MariaDB, SQLite).
 - **hmGit**: Configures git and aliases.
 - **hmJava**: Sets up Java runtimes and environments.
 - **hmNeoVim**: Custom Neovim configuration based on NVF.
