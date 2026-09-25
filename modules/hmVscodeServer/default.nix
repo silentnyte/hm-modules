@@ -2,11 +2,11 @@
   config,
   lib,
   pkgs,
-  unstable ? pkgs,
   ...
-}:
+} @ args:
 with lib; let
   cfg = config.hmModules.hmVscodeServer;
+  unstable = args.unstable or pkgs;
 in {
   options.hmModules.hmVscodeServer = {
     enable = mkEnableOption "VSCode Server support";
