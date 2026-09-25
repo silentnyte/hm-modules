@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  unstable,
+  unstable ? pkgs,
   ...
 }:
 with lib; let
@@ -37,43 +37,55 @@ in {
         #   eamodio.gitlens
         #   ms-azuretools.vscode-containers
         # ];
+        extensions = mkDefault (
+          optional (config.hmModules.hmJava.enable or false && pkgs ? vscode-marketplace && pkgs.vscode-marketplace ? vscjava)
+          pkgs.vscode-marketplace.vscjava.vscode-java-pack
+        );
 
-        userSettings = {
-          "[nix]" = {
-            "editor.defaultFormatter" = "jnoortheen.nix-ide";
-            "editor.formatOnPaste" = true;
-            "editor.formatOnSave" = true;
-            "editor.formatOnType" = false;
-          };
-          "nix.enableLanguageServer" = true;
-          "nix.serverPath" = "nil";
-          # "nix.formatterPath" = "alejandra";
-          "nix.hiddenLanguageServerErrors" = [
-            "textDocument/formatting"
-            "textDocument/definition"
-          ];
-          "nix.serverSettings" = {
-            "nil" = {
-              "formatting" = {
-                "command" = ["alejandra"];
-              };
+        userSettings =
+          {
+            "[nix]" = {
+              "editor.defaultFormatter" = "jnoortheen.nix-ide";
+              "editor.formatOnPaste" = true;
+              "editor.formatOnSave" = true;
+              "editor.formatOnType" = false;
             };
-            # "nixd" = {
-            #   "nixpkgs" = {
-            #     "expr" = "import <nixpkgs>{}";
-            #   };
-            #   "formatting" = {
-            #     "command" = ["alejandra"];
-            #   };
-            # };
+            "nix.enableLanguageServer" = true;
+            "nix.serverPath" = "nil";
+            # "nix.formatterPath" = "alejandra";
+            "nix.hiddenLanguageServerErrors" = [
+              "textDocument/formatting"
+              "textDocument/definition"
+            ];
+            "nix.serverSettings" = {
+              "nil" = {
+                "formatting" = {
+                  "command" = ["alejandra"];
+                };
+              };
+              # "nixd" = {
+              #   "nixpkgs" = {
+              #     "expr" = "import <nixpkgs>{}";
+              #   };
+              #   "formatting" = {
+              #     "command" = ["alejandra"];
+              #   };
+              # };
+            };
+            "remote.defaultExtensionsIfInstalledLocally" = [
+              "google.antigravity"
+            ];
+            "remote.autoForwardPortsSource" = "hybrid";
+            "extensions.supportNodeGlobalNavigator" = true;
+            "json.schemaDownload.enable" = true;
+          }
+          // optionalAttrs (config.hmModules.hmJava.enable or false) {
+            "java.jdt.ls.java.home" = pkgs.jdk.home;
+            "java.import.gradle.java.home" = pkgs.jdk.home;
+            "[java]" = {
+              "editor.defaultFormatter" = "redhat.java";
+            };
           };
-          "remote.defaultExtensionsIfInstalledLocally" = [
-            "google.antigravity"
-          ];
-          "remote.autoForwardPortsSource" = "hybrid";
-          "extensions.supportNodeGlobalNavigator" = true;
-          "json.schemaDownload.enable" = true;
-        };
       };
     };
 
