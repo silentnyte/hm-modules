@@ -17,13 +17,6 @@ Add the following code snippet to your machine's configuration to enable and con
 ```nix
 hmModules.hmTemplate = {
   enable = true;
-  setting = "value";
 };
 ```
-
-## Configuration Options
-
-| Option | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `setting` | `str` | `"value"` | What this setting does. |
 

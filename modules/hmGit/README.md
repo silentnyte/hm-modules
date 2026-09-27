@@ -23,5 +23,5 @@ hmModules.hmGit = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `user` | `attrs` | `hmUser` | Home Manager user record derived from system context |
+| `user` | `attribute set` | `{ email = "ci@example.com"; name = "ci"; uid = 1000; userName = "ci"; }` | Home Manager user record derived from system context |
 

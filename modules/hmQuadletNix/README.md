@@ -13,7 +13,7 @@ Add the following code snippet to your machine's configuration to enable and con
 ```nix
 hmModules.hmQuadletNix = {
   enable = true;
-  storageDriver = "overlay";
+  storageDriver = "value";
 };
 ```
 
@@ -21,5 +21,5 @@ hmModules.hmQuadletNix = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `storageDriver` | `nullOr (enum ["overlay" "btrfs"])` | `null` | The storage driver to use for rootless Podman. |
+| `storageDriver` | `null or one of "overlay", "btrfs"` | `null` | The storage driver to use for rootless Podman. |
 
