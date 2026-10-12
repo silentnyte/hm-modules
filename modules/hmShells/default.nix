@@ -30,10 +30,6 @@ in {
             inherit (fzf-fish) src;
           }
           {
-            name = "z";
-            inherit (z) src;
-          }
-          {
             name = "sponge";
             inherit (sponge) src;
           }
@@ -55,7 +51,7 @@ in {
           };
           G = {
             position = "anywhere";
-            expansion = "| grep -i %";
+            expansion = "| rg -i %";
             setCursor = true;
           };
           F = {
@@ -70,27 +66,43 @@ in {
           juctl = jctl + " --user";
         };
       };
+      zoxide = {
+        enable = true;
+        enableFishIntegration = true;
+        enableBashIntegration = true;
+        enableZshIntegration = true;
+      };
     };
 
     home = {
-      packages = with pkgs;
-        [
-          xclip
-          less
-          gnugrep
-        ]
-        ++ [
-          bat
-          bottom
-          dust
-          eza
-          fd
-          fzf
-        ];
+      sessionVariables = {
+        FZF_DEFAULT_COMMAND = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
+        FZF_CTRL_T_COMMAND = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
+        FZF_ALT_C_COMMAND = "fd --type d --strip-cwd-prefix --hidden --exclude .git";
+      };
+
+      packages = with pkgs; [
+        xclip
+        wl-clipboard
+        less
+
+        # Rust/Go based replacements
+        bat
+        bottom
+        delta
+        dust
+        eza
+        fd
+        fzf
+        hyperfine
+        procs
+        ripgrep
+        sd
+        tealdeer
+      ];
 
       shellAliases = {
         cat = "bat --paging=never";
-        du = "dust";
         ls = "eza";
         ll = "eza -l";
         la = "eza -la";
