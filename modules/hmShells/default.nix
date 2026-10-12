@@ -82,31 +82,40 @@ in {
       };
 
       packages = with pkgs; [
-        xclip
-        wl-clipboard
-        less
+        xclip # X11 clipboard CLI
+        wl-clipboard # Wayland clipboard CLI (wl-copy / wl-paste)
+        less # Standard terminal pager
 
         # Rust/Go based replacements
-        bat
-        bottom
-        delta
-        dust
-        eza
-        fd
-        fzf
-        hyperfine
-        procs
-        ripgrep
-        sd
-        tealdeer
+        bat # Modern `cat` with syntax highlighting and git integration (Rust)
+        bottom # System monitor `btm` / `top` alternative (Rust)
+        delta # Syntax-highlighting pager for git diffs (Rust)
+        # doggo # Modern DNS lookup client / `dig` alternative (Go)
+        duf # Disk usage & free space table / `df` alternative (Go)
+        dust # Visual disk usage tree / `du` alternative (Rust)
+        eza # Feature-rich `ls` alternative with git status (Rust)
+        fd # Fast, user-friendly `find` alternative (Rust)
+        fzf # Command-line fuzzy finder (Go)
+        # gping # Graphical ping over time (Rust)
+        hyperfine # Command-line benchmarking tool (Rust)
+        jless # Interactive JSON viewer and pager (Rust)
+        # ouch # Painless archive compression & decompression (Rust)
+        procs # Modern process viewer / `ps` alternative (Rust)
+        ripgrep # Fast recursive search / `grep` alternative `rg` (Rust)
+        sd # Intuitive find & replace / `sed` alternative (Rust)
+        tealdeer # Fast `tldr` cheatsheets client (Rust)
+        # xh # Friendly, fast HTTP client / `curl` alternative (Rust)
       ];
 
       shellAliases = {
         cat = "bat --paging=never";
-        ls = "eza";
-        ll = "eza -l";
-        la = "eza -la";
+        df = "duf";
+        du = "dust";
+        ls = "eza --group-directories-first";
+        ll = "eza -l --group-directories-first --git";
+        la = "eza -la --group-directories-first --git";
         tree = "eza -T";
+        # top = "btm";
         xclip = "xclip -selection clipboard";
       };
     };
