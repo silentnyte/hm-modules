@@ -25,7 +25,7 @@ with lib; let
           if db.path != null
           then db.path
           else "/data/db.sqlite3";
-        targetDir = "${systemInfo.persistBackupDir}/${appName}";
+        targetDir = "${systemInfo.persistBackupDir}/dumps/${appName}";
       in ''
         mkdir -p "${targetDir}"
         if podman ps -q --filter name=${containerName} > /dev/null 2>&1 && \
@@ -72,7 +72,9 @@ with lib; let
     ${dynamicDumpCommands}
 
     echo "Purging old dumps..."
-    find "${systemInfo.persistBackupDir}" -type f -mtime +7 -delete
+    if [ -d "${systemInfo.persistBackupDir}/dumps" ]; then
+      find "${systemInfo.persistBackupDir}/dumps" -type f -mtime +7 -delete
+    fi
     echo "Done: All container database dumps complete."
   '';
 in {
