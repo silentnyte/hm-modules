@@ -1,6 +1,7 @@
 {
-  lib,
   config,
+  lib,
+  pkgs,
   ...
 }:
 with lib; let
@@ -8,10 +9,22 @@ with lib; let
 in {
   options.hmModules.hmPodman = {
     enable = mkEnableOption "Podman";
+
+    autoPrune = mkOption {
+      type = types.nullOr (types.enum ["daily" "weekly"]);
+      default = "weekly";
+      description = "Schedule for periodically pruning unused Podman resources via hmTidy, or null to disable.";
+    };
   };
 
   config = mkIf cfg.enable {
     services.podman.enable = true;
+
+    hmModules.hmTidy.jobs.podman-prune = mkIf (cfg.autoPrune != null && (config.hmModules.hmTidy.enable or false)) {
+      description = "Prune unused Podman containers, images, and build cache";
+      schedule = cfg.autoPrune;
+      command = "${pkgs.podman}/bin/podman system prune -af";
+    };
 
     # systemd.user.services.podman.path = [
     #   # Required for rootless Podman to locate newuidmap and newgidmap wrappers (in /run/wrappers/bin)
