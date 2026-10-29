@@ -17,7 +17,7 @@ Add the following code snippet to your machine's configuration to enable and con
 ```nix
 hmModules.hmTidy = {
   enable = true;
-  dailyTime = "02:30";
+  dailyTime = "04:00";
   jobs = {
     "entry-name" = {
       command = "value";
@@ -26,7 +26,7 @@ hmModules.hmTidy = {
       schedule = "daily";
     };
   };
-  weeklyTime = "Sun 03:00";
+  weeklyTime = "Sun 04:30";
 };
 ```
 
@@ -34,11 +34,11 @@ hmModules.hmTidy = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `dailyTime` | `str` | `"02:30"` | Systemd OnCalendar schedule for daily maintenance. |
+| `dailyTime` | `str` | `"04:00"` | Systemd OnCalendar schedule for daily maintenance. |
 | `jobs` | `attrsOf submodule` | `{ }` | Extensible set of periodic maintenance tasks registered by modules. |
 | `jobs.<name>.command` | `str` | `None` | Shell command or executable script to run. |
 | `jobs.<name>.description` | `str` | `"‹name›"` | Human-readable description of the maintenance task. |
 | `jobs.<name>.enable` | `bool` | `true` | Whether this tidy job is enabled. |
 | `jobs.<name>.schedule` | `one of "daily", "weekly"` | `"daily"` | Which maintenance window to run this job in. |
-| `weeklyTime` | `str` | `"Sun 03:00"` | Systemd OnCalendar schedule for weekly maintenance. |
+| `weeklyTime` | `str` | `"Sun 04:30"` | Systemd OnCalendar schedule for weekly maintenance. |
 
