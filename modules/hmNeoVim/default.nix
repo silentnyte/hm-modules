@@ -7,7 +7,7 @@ with lib; let
   cfg = config.hmModules.hmNeoVim;
 in {
   options.hmModules.hmNeoVim = {
-    enable = mkEnableOption "NeoVim";
+    enable = mkEnableOption "Neovim text editor and configuration";
   };
 
   config = mkIf cfg.enable {

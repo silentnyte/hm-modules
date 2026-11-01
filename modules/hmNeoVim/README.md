@@ -1,14 +1,10 @@
 # hmNeoVim Module
 
-Deploys and configures the hmNeoVim module.
+Neovim text editor and configuration.
 
-## Overview
+## Example Configuration
 
-This module is configured using `hmModules.hmNeoVim` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmNeoVim = {

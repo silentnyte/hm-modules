@@ -1,14 +1,10 @@
 # hmShells Module
 
-Deploys and configures the hmShells module.
+User shell environments (Bash, Fish, Zsh) and interactive CLI configurations.
 
-## Overview
+## Example Configuration
 
-This module is configured using `hmModules.hmShells` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmShells = {

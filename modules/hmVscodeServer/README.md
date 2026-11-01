@@ -1,14 +1,10 @@
 # hmVscodeServer Module
 
-Deploys and configures the hmVscodeServer module.
+VSCode Server support.
 
-## Overview
+## Example Configuration
 
-This module is configured using `hmModules.hmVscodeServer` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmVscodeServer = {

@@ -1,4 +1,5 @@
-# NOTE: Unused module
+# > [!NOTE]
+# > Unused module
 {
   lib,
   pkgs,
@@ -10,7 +11,7 @@ with lib; let
   inherit (pkgs) jdk;
 in {
   options.hmModules.hmJava = {
-    enable = mkEnableOption "Java";
+    enable = mkEnableOption "Java development kit (JDK) and runtime environment";
   };
 
   config = mkIf cfg.enable {

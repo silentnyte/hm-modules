@@ -1,14 +1,13 @@
 # hmJava Module
 
-Deploys and configures the hmJava module.
+Java development kit (JDK) and runtime environment.
 
-## Overview
+> [!NOTE]
+> Unused module
 
-This module is configured using `hmModules.hmJava` in your host's configurations.
+## Example Configuration
 
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmJava = {

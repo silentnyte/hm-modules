@@ -32,7 +32,7 @@ with lib; let
     };
 in {
   options.hmModules.hmGit = {
-    enable = mkEnableOption "Git";
+    enable = mkEnableOption "Git version control system and user configuration";
 
     user = mkOption {
       type = types.attrs;

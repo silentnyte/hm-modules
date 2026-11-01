@@ -8,7 +8,7 @@ with lib; let
   cfg = config.hmModules.hmPodman;
 in {
   options.hmModules.hmPodman = {
-    enable = mkEnableOption "Podman";
+    enable = mkEnableOption "Rootless Podman user service and auto-pruning configuration";
 
     autoPrune = mkOption {
       type = types.nullOr (types.enum ["daily" "weekly"]);

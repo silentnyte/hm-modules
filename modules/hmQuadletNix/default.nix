@@ -8,7 +8,7 @@ with lib; let
   cfg = config.hmModules.hmQuadletNix;
 in {
   options.hmModules.hmQuadletNix = {
-    enable = mkEnableOption "Quadlet Nix";
+    enable = mkEnableOption "Quadlet Nix user service generator and storage driver integration";
     storageDriver = mkOption {
       type = types.nullOr (types.enum ["overlay" "btrfs"]);
       default = null;

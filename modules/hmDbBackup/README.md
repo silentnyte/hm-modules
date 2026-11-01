@@ -1,14 +1,10 @@
 # hmDbBackup Module
 
-Deploys and configures the hmDbBackup module.
+Automated container DB export hooks before backup runs.
 
-## Overview
+## Example Configuration
 
-This module is configured using `hmModules.hmDbBackup` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmDbBackup = {

@@ -1,14 +1,10 @@
 # hmQuadletNix Module
 
-Deploys and configures the hmQuadletNix module.
+Quadlet Nix user service generator and storage driver integration.
 
-## Overview
+## Example Configuration
 
-This module is configured using `hmModules.hmQuadletNix` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmQuadletNix = {

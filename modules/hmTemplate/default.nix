@@ -1,4 +1,3 @@
-# hm-modules/hm<Name>/default.nix
 {
   config,
   lib,
@@ -13,7 +12,8 @@ in {
   ];
 
   options.hmModules.hmTemplate = {
-    enable = mkEnableOption "<Short description of feature>";
+    # Provide a clear, meaningful description of the module (used in generated docs)
+    enable = mkEnableOption "Clear, meaningful description of this feature or tool";
 
     # Add typed options here. Example:
     # setting = mkOption {

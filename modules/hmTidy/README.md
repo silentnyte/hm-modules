@@ -1,18 +1,10 @@
 # hmTidy Module
 
-Deploys and configures the hmTidy module.
+Tidy periodic user maintenance and janitorial service.
 
-## Additional Instructions & Links
+## Example Configuration
 
-hm-modules/modules/hmTidy/default.nix
-
-## Overview
-
-This module is configured using `hmModules.hmTidy` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmTidy = {

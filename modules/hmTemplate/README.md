@@ -1,18 +1,10 @@
 # hmTemplate Module
 
-Deploys and configures the hmTemplate module.
+Clear, meaningful description of this feature or tool.
 
-## Additional Instructions & Links
+## Example Configuration
 
-hm-modules/hm<Name>/default.nix
-
-## Overview
-
-This module is configured using `hmModules.hmTemplate` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/home-<user>.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/home-<user>.nix`*
 
 ```nix
 hmModules.hmTemplate = {

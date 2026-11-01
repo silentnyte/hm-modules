@@ -8,7 +8,7 @@ with lib; let
   cfg = config.hmModules.hmShells;
 in {
   options.hmModules.hmShells = {
-    enable = mkEnableOption "Shell Support";
+    enable = mkEnableOption "User shell environments (Bash, Fish, Zsh) and interactive CLI configurations";
   };
 
   config = mkIf cfg.enable {
