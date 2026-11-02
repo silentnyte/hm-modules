@@ -26,7 +26,7 @@ in {
   home = {
     username = "ci";
     homeDirectory = "/home/ci";
-    stateVersion = "25.11";
+    stateVersion = "26.05";
   };
 
   # Mock user context derived from system
