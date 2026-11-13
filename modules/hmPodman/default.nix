@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  hmUser ? null,
   osConfig ? {},
   ...
 }:
@@ -22,12 +21,6 @@ in {
       type = types.nullOr (types.enum ["daily" "weekly"]);
       default = "weekly";
       description = "Schedule for periodically pruning unused Podman resources via hmTidy, or null to disable.";
-    };
-
-    storageDriver = mkOption {
-      type = types.nullOr (types.enum ["overlay" "btrfs"]);
-      default = null;
-      description = "The storage driver to use for rootless Podman.";
     };
 
     enableQuadlet = mkOption {
@@ -62,25 +55,6 @@ in {
     virtualisation.quadlet = mkIf cfg.enableQuadlet {
       enable = mkDefault true;
       autoEscape = mkDefault true;
-    };
-
-    xdg.configFile."containers/storage.conf" = mkIf (cfg.storageDriver != null) {
-      text = ''
-        [storage]
-        driver = "${cfg.storageDriver}"
-        runroot = "/run/user/${
-          if hmUser != null
-          then toString hmUser.uid
-          else "1000"
-        }/containers"
-        graphroot = "${config.home.homeDirectory}/.local/share/containers/storage"
-
-        ${optionalString (cfg.storageDriver == "btrfs") ''
-          [storage.options.btrfs]
-          # Leverages modern kernel feature to avoid metadata lookups locking the OS
-          min_free_space = "5%"
-        ''}
-      '';
     };
 
     systemd.user.sockets.podman-tcp = mkIf cfg.enableWslSocket {
