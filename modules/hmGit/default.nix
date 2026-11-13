@@ -45,7 +45,7 @@ in {
     git = {
       enable = true;
       settings = {
-        user.email = mkDefault cfg.user.email;
+        user.email = mkDefault (cfg.user.gitEmail or cfg.user.email);
         user.name = mkDefault cfg.user.userName;
 
         init.defaultBranch = "main";
