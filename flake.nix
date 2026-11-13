@@ -44,7 +44,9 @@
       pkgs = nixpkgs.legacyPackages."x86_64-linux";
       modules = [
         self.homeManagerModules.default
+        ./modules/hmTemplate
         ./tests/ci.nix
+        {hmModules.hmTemplate.enable = true;}
       ];
     };
 

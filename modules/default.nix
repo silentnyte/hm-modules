@@ -6,7 +6,6 @@
     ./hmNeoVim
     ./hmPodman
     ./hmShells
-    ./hmTemplate # NOTE: Unused module
     ./hmTidy
     ./hmVscodeServer
   ];
