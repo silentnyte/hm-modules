@@ -9,7 +9,7 @@ See the [nix-platform README](../README.md) for overall architecture and [.agent
 ## Repository Role & Relationships
 
 - **Depends on**:
-  - `nixpkgs` (stable NixOS 25.11 and unstable channel).
+  - `nixpkgs` (stable NixOS 26.05 and unstable channel).
   - [nvf](https://github.com/notashelf/nvf) (extensible Neovim configuration framework).
   - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (rootless Podman container support).
 - **Depended on by**:
@@ -19,22 +19,24 @@ See the [nix-platform README](../README.md) for overall architecture and [.agent
 
 ## Available Modules (`modules/`)
 
-All active modules are statically exported via `modules/default.nix` under the `hmModules.*` namespace:
+All active modules are statically exported via `modules/default.nix` under the `hmModules.*` namespace. This list is kept in sync automatically by `/nix-platform-documenter`:
 
+<!-- BEGIN:AUTO_LIST -->
 | Module | Namespace | Purpose & Scope |
 | :--- | :--- | :--- |
-| **hmGit** | `hmModules.hmGit` | Git version control settings, user credentials, and interactive aliases. |
-| **hmNeoVim** | `hmModules.hmNeoVim` | Custom Neovim editor configuration driven by the NVF framework. |
-| **hmPodman** | `hmModules.hmPodman` | User-space Podman CLI tools, configuration files, and socket settings. |
-| **hmQuadletNix** | `hmModules.hmQuadletNix` | Home Manager integration layer for declarative Quadlet container generation. |
-| **hmShells** | `hmModules.hmShells` | Fish interactive shell configuration, aliases, and modern CLI tools (`rg`, `fd`, `bat`, `eza`). |
-| **hmTidy** | `hmModules.hmTidy` | Enforces XDG base directory hygiene and purges legacy dotfiles from `$HOME`. |
-| **hmVscodeServer** | `hmModules.hmVscodeServer` | User-space VS Code remote server setup. |
+| **[hmDbBackup](modules/hmDbBackup/README.md)** | `hmModules.hmDbBackup` | Automated container DB export hooks before backup runs. |
+| **[hmGit](modules/hmGit/README.md)** | `hmModules.hmGit` | Git version control system and user configuration. |
+| **[hmNeoVim](modules/hmNeoVim/README.md)** | `hmModules.hmNeoVim` | Neovim text editor and configuration. |
+| **[hmPodman](modules/hmPodman/README.md)** | `hmModules.hmPodman` | Rootless Podman user service, storage, Quadlet, and auto-pruning configuration. |
+| **[hmShells](modules/hmShells/README.md)** | `hmModules.hmShells` | User shell environments (Bash, Fish, Zsh) and interactive CLI configurations. |
+| **[hmTidy](modules/hmTidy/README.md)** | `hmModules.hmTidy` | Tidy periodic user maintenance and janitorial service. |
+| **[hmVscodeServer](modules/hmVscodeServer/README.md)** | `hmModules.hmVscodeServer` | VSCode Server support. |
 
 ### Dormant & Reference Modules
-- **`hmDbBackup`**: Automated scheduled database backup runner for containerized databases.
-- **`hmJava`**: Java runtime environment and SDK manager.
-- **`hmTemplate`**: Canonical starter template for authoring new Home Manager modules.
+
+- [`hmJava`](modules/hmJava/README.md): Java development kit (JDK) and runtime environment.
+- `hmTemplate`: Canonical starter template for authoring new modules (validated in CI).
+<!-- END:AUTO_LIST -->
 
 ---
 
@@ -58,8 +60,4 @@ Every module exposes typed options documented in its respective directory.
 
 ## Documentation Policy
 
-Individual module `README.md` files are generated automatically. **Never manually edit module READMEs**. Run the documenter tool when adding or modifying options:
-```fish
-python3 /persist/storage/nix-platform/.agents/skills/nix-platform-documenter/scripts/generate_readmes.py hm-modules [module_name ...]
-```
-For complete documentation rules, see [.agents/rules/documentation.md](../.agents/rules/documentation.md).
+Individual module `README.md` files and the module list above are generated automatically. Never manually edit module READMEs — see [.agents/rules/documentation.md](../.agents/rules/documentation.md) and `/nix-platform-documenter`.
