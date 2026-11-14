@@ -62,7 +62,6 @@ in {
       enable = true;
       gitCredentialHelper.enable = true;
       gitCredentialHelper.hosts = [
-        "https://github.vodafone.com"
         "https://github.com"
       ];
     };
