@@ -1,6 +1,5 @@
 {
   imports = [
-    ./hmDbBackup
     ./hmGit
     ./hmJava # NOTE: Unused module
     ./hmNeoVim
