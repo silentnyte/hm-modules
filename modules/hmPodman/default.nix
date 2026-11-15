@@ -31,8 +31,9 @@ in {
 
     enableWslSocket = mkOption {
       type = types.bool;
-      default = osConfig.wsl.enable or false;
-      description = "Expose a Docker-compatible localhost TCP API socket for Windows/WSL integration.";
+      # Disabled by default: 127.0.0.1 TCP API is unauthenticated and reachable by all local Windows/WSL processes
+      default = false;
+      description = "Expose an unauthenticated Docker-compatible localhost TCP API socket for Windows/WSL integration (prefer SSH/UNIX socket forwarding).";
     };
 
     wslSocketPort = mkOption {
