@@ -34,7 +34,7 @@
   in {
     homeManagerModules.default = {
       imports = [
-        nvf.homeManagerModules.default
+        nvf.homeModules.default
         quadlet-nix.homeManagerModules.quadlet
         ./modules/default.nix
       ];
