@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 usage() {
   echo "Usage: $0 <search-path> [--dry-run]"
   echo "  Finds and optionally deletes broken symlinks pointing to /nix/store."
