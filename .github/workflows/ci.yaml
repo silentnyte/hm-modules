@@ -45,4 +45,3 @@ jobs:
       - uses: DeterminateSystems/magic-nix-cache-action@main
       - name: Evaluate Activation Package Dry-Run
         run: nix build .#homeConfigurations.ci.activationPackage --dry-run
-

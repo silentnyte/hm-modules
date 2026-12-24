@@ -9,11 +9,11 @@ See the [nix-platform README](../README.md) for overall architecture and [AGENTS
 ## Repository Role & Relationships
 
 - **Depends on**:
-  - `nixpkgs` (stable NixOS 26.05 and unstable channel).
-  - [nvf](https://github.com/notashelf/nvf) (extensible Neovim configuration framework).
-  - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (rootless Podman container support).
+    - `nixpkgs` (stable NixOS and unstable channel).
+    - [nvf](https://github.com/notashelf/nvf) (extensible Neovim configuration framework).
+    - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (rootless Podman container support).
 - **Depended on by**:
-  - [nix-system-config](../nix-system-config/README.md) imports this repository as a flake input (`inputs.hm-modules.homeManagerModules.default`), shared across all user environments via `home-manager.sharedModules`.
+    - [nix-system-config](../nix-system-config/README.md) imports this repository as a flake input (`inputs.hm-modules.homeManagerModules.default`), shared across all user environments via `home-manager.sharedModules`.
 
 ---
 
@@ -22,19 +22,21 @@ See the [nix-platform README](../README.md) for overall architecture and [AGENTS
 All active modules are statically exported via `modules/default.nix` under the `hmModules.*` namespace. This list is kept in sync automatically by `/nix-platform-documenter`:
 
 <!-- BEGIN:AUTO_LIST -->
-| Module | Namespace | Purpose & Scope |
-| :--- | :--- | :--- |
-| **[hmGit](modules/hmGit/README.md)** | `hmModules.hmGit` | Git version control system and user configuration. |
-| **[hmNeoVim](modules/hmNeoVim/README.md)** | `hmModules.hmNeoVim` | Neovim text editor and configuration. |
-| **[hmPodman](modules/hmPodman/README.md)** | `hmModules.hmPodman` | Rootless Podman user service, storage, Quadlet, and auto-pruning configuration. |
-| **[hmShells](modules/hmShells/README.md)** | `hmModules.hmShells` | User shell environments (Bash, Fish, Zsh) and interactive CLI configurations. |
-| **[hmTidy](modules/hmTidy/README.md)** | `hmModules.hmTidy` | Tidy periodic user maintenance and janitorial service. |
-| **[hmVscodeServer](modules/hmVscodeServer/README.md)** | `hmModules.hmVscodeServer` | VSCode Server support. |
+
+| Module                                                 | Namespace                  | Purpose & Scope                                                                 |
+| :----------------------------------------------------- | :------------------------- | :------------------------------------------------------------------------------ |
+| **[hmGit](modules/hmGit/README.md)**                   | `hmModules.hmGit`          | Git version control system and user configuration.                              |
+| **[hmNeoVim](modules/hmNeoVim/README.md)**             | `hmModules.hmNeoVim`       | Neovim text editor and configuration.                                           |
+| **[hmPodman](modules/hmPodman/README.md)**             | `hmModules.hmPodman`       | Rootless Podman user service, storage, Quadlet, and auto-pruning configuration. |
+| **[hmShells](modules/hmShells/README.md)**             | `hmModules.hmShells`       | User shell environments (Bash, Fish, Zsh) and interactive CLI configurations.   |
+| **[hmTidy](modules/hmTidy/README.md)**                 | `hmModules.hmTidy`         | Tidy periodic user maintenance and janitorial service.                          |
+| **[hmVscodeServer](modules/hmVscodeServer/README.md)** | `hmModules.hmVscodeServer` | VSCode Server support.                                                          |
 
 ### Dormant & Reference Modules
 
 - [`hmJava`](modules/hmJava/README.md): Java development kit (JDK) and runtime environment.
 - `hmTemplate`: Canonical starter template for authoring new modules (validated in CI).
+
 <!-- END:AUTO_LIST -->
 
 ---
