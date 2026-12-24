@@ -11,6 +11,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NIX_CONFIG: "extra-experimental-features = nix-command flakes pipe-operators"
+
 jobs:
   lint-and-format:
     name: Lint & Format Check
