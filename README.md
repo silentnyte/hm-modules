@@ -13,7 +13,7 @@ See the [nix-platform README](../README.md) for overall architecture and [AGENTS
     - [nvf](https://github.com/notashelf/nvf) (extensible Neovim configuration framework).
     - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (rootless Podman container support).
 - **Depended on by**:
-    - [nix-system-config](../nix-system-config/README.md) imports this repository as a flake input (`inputs.hm-modules.homeManagerModules.default`), shared across all user environments via `home-manager.sharedModules`.
+    - [nix-systems](../nix-systems/README.md) imports this repository as a flake input (`inputs.hm-modules.homeManagerModules.default`), shared across all user environments via `home-manager.sharedModules`.
 
 ---
 
