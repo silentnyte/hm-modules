@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  hmUser,
   ...
 }:
 with lib; let
@@ -34,10 +33,16 @@ in {
   options.hmModules.hmGit = {
     enable = mkEnableOption "Git version control system and user configuration";
 
-    user = mkOption {
-      type = types.attrs;
-      default = hmUser;
-      description = "Home Manager user record derived from system context";
+    userName = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      description = "Git user.name value.";
+    };
+
+    email = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      description = "Git user.email value.";
     };
   };
 
@@ -45,8 +50,8 @@ in {
     git = {
       enable = true;
       settings = {
-        user.email = mkDefault (cfg.user.gitEmail or cfg.user.email);
-        user.name = mkDefault cfg.user.userName;
+        user.email = mkIf (cfg.email != null) (mkDefault cfg.email);
+        user.name = mkIf (cfg.userName != null) (mkDefault cfg.userName);
 
         init.defaultBranch = "main";
         push.autoSetupRemote = true;

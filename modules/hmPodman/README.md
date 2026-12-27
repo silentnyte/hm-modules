@@ -23,7 +23,7 @@ hmModules.hmPodman = {
 | :--- | :--- | :--- | :--- |
 | `autoPrune` | `null or one of "daily", "weekly"` | `"weekly"` | Schedule for periodically pruning unused Podman resources via hmTidy, or null to disable. |
 | `enableQuadlet` | `bool` | `false` | Enable Quadlet Nix user service generator for rootless containers. |
-| `enableService` | `bool` | `true` | Enable Home Manager's services.podman user service (auto-disabled when nsModules.nsPodman is active on NixOS). |
+| `enableService` | `bool` | `true` | Enable Home Manager's services.podman user service (disable when a host-level Podman module manages user units). |
 | `enableWslSocket` | `bool` | `false` | Expose an unauthenticated Docker-compatible localhost TCP API socket for Windows/WSL integration (prefer SSH/UNIX socket forwarding). |
 | `wslSocketPort` | `port` | `2375` | Localhost TCP port for the Podman API socket when enableWslSocket is enabled. |
 

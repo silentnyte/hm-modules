@@ -9,9 +9,8 @@ Git version control system and user configuration.
 ```nix
 hmModules.hmGit = {
   enable = true;
-  user = {
-      # settings
-    };
+  email = "value";
+  userName = "value";
 };
 ```
 
@@ -19,5 +18,6 @@ hmModules.hmGit = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `user` | `attribute set` | `{ email = "ci@example.com"; name = "ci"; uid = 1000; userName = "ci"; }` | Home Manager user record derived from system context |
+| `email` | `null or str` | `null` | Git user.email value. |
+| `userName` | `null or str` | `null` | Git user.name value. |
 

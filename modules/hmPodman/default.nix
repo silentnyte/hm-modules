@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  osConfig ? {},
   ...
 }:
 with lib; let
@@ -13,8 +12,8 @@ in {
 
     enableService = mkOption {
       type = types.bool;
-      default = !(osConfig.nsModules.nsPodman.enable or false);
-      description = "Enable Home Manager's services.podman user service (auto-disabled when nsModules.nsPodman is active on NixOS).";
+      default = true;
+      description = "Enable Home Manager's services.podman user service (disable when a host-level Podman module manages user units).";
     };
 
     autoPrune = mkOption {
@@ -44,10 +43,6 @@ in {
   };
 
   config = mkIf cfg.enable {
-    warnings =
-      optional ((osConfig.nsModules.nsPodman.enable or false) && cfg.enableService)
-      "hmModules.hmPodman.enableService is enabled while nsModules.nsPodman.enable is active on the host; Home Manager's services.podman will shadow NixOS's /etc/systemd/user/podman.{socket,service}.";
-
     services.podman = mkIf cfg.enableService {
       enable = true;
       settings.containers.network.dns_bind_port = mkDefault 1153;

@@ -29,19 +29,6 @@ in {
     stateVersion = "26.11";
   };
 
-  # Mock user context derived from system
-  _module.args.hmUser = {
-    userName = "ci";
-    name = "ci";
-    email = "ci@example.com";
-    uid = 1000;
-  };
-
-  # Mock systemInfo required by hmDbBackup
-  _module.args.systemInfo = {
-    persistBackupDir = "/tmp/backup";
-  };
-
   # All user modules are automatically enabled via autoEnabledModules
   hmModules = autoEnabledModules;
 }
