@@ -58,8 +58,9 @@ in {
         pull.rebase = false;
       };
       signing = {
-        key = mkDefault null;
-        signByDefault = config.programs.git.signing.key != null;
+        format = mkDefault "ssh";
+        key = mkDefault "~/.ssh/id_ed25519.pub";
+        signByDefault = mkDefault (config.programs.git.signing.key != null);
       };
     };
 
