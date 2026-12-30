@@ -44,6 +44,12 @@ in {
       default = null;
       description = "Git user.email value.";
     };
+
+    allowedSigners = mkOption {
+      type = types.lines;
+      default = "";
+      description = "SSH public keys trusted when verifying signed commits and tags (ssh-keygen allowed signers format).";
+    };
   };
 
   config.programs = mkIf cfg.enable {
@@ -58,6 +64,7 @@ in {
         pull.rebase = false;
       };
       signing = {
+        allowedSigners = mkIf (cfg.allowedSigners != "") (mkDefault cfg.allowedSigners);
         format = mkDefault "ssh";
         key = mkDefault "~/.ssh/id_ed25519.pub";
         signByDefault = mkDefault (config.programs.git.signing.key != null);
