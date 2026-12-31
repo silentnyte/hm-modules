@@ -1,5 +1,9 @@
 # hm-modules
 
+[![built with nix](https://img.shields.io/static/v1?logo=nixos&logoColor=white&label=&message=Built%20with%20Nix&color=41439a)](https://builtwithnix.org)
+[![CI](https://github.com/silentnyte/hm-modules/actions/workflows/ci.yaml/badge.svg)](https://github.com/silentnyte/hm-modules/actions/workflows/ci.yaml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Reusable Home Manager modules in the `nix-platform` ecosystem. These modules configure user-level applications, interactive shells, development tools, and user services under the `hmModules.*` namespace.
 
 See the [nix-platform README](https://github.com/silentnyte/nix-platform/blob/main/README.md) for overall architecture and [AGENTS.md §3](https://github.com/silentnyte/nix-platform/blob/main/AGENTS.md#3-module-isolation) for boundary rules.
@@ -21,6 +25,11 @@ See the [nix-platform README](https://github.com/silentnyte/nix-platform/blob/ma
 
 All active modules are statically exported via `modules/default.nix` under the `hmModules.*` namespace. This list is kept in sync automatically by `/nix-platform-documenter`:
 
+<!--
+Documentation Policy:
+Individual module README.md files and the module list below are generated automatically.
+Never manually edit module READMEs — see AGENTS.md §6 and /nix-platform-documenter.
+-->
 <!-- BEGIN:AUTO_LIST -->
 | Module | Namespace | Purpose & Scope |
 | :--- | :--- | :--- |
@@ -54,9 +63,3 @@ Enable and configure modules directly within a user's `home-<user>.nix`:
 ```
 
 Every module exposes typed options documented in its respective directory.
-
----
-
-## Documentation Policy
-
-Individual module `README.md` files and the module list above are generated automatically. Never manually edit module READMEs — see [AGENTS.md §6](https://github.com/silentnyte/nix-platform/blob/main/AGENTS.md#6-automated-documentation) and `/nix-platform-documenter`.
