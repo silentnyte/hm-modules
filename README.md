@@ -2,7 +2,7 @@
 
 Reusable Home Manager modules in the `nix-platform` ecosystem. These modules configure user-level applications, interactive shells, development tools, and user services under the `hmModules.*` namespace.
 
-See the [nix-platform README](../README.md) for overall architecture and [AGENTS.md §3](../AGENTS.md#3-module-isolation) for boundary rules.
+See the [nix-platform README](https://github.com/silentnyte/nix-platform/blob/main/README.md) for overall architecture and [AGENTS.md §3](https://github.com/silentnyte/nix-platform/blob/main/AGENTS.md#3-module-isolation) for boundary rules.
 
 ---
 
@@ -13,7 +13,7 @@ See the [nix-platform README](../README.md) for overall architecture and [AGENTS
     - [nvf](https://github.com/notashelf/nvf) (extensible Neovim configuration framework).
     - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (rootless Podman container support).
 - **Depended on by**:
-    - [nix-systems](../nix-systems/README.md) imports this repository as a flake input (`inputs.hm-modules.homeManagerModules.default`), shared across all user environments via `home-manager.sharedModules`.
+    - [nix-systems](https://github.com/silentnyte/nix-systems/blob/main/README.md) imports this repository as a flake input (`inputs.hm-modules.homeManagerModules.default`), shared across all user environments via `home-manager.sharedModules`.
 
 ---
 
@@ -59,4 +59,4 @@ Every module exposes typed options documented in its respective directory.
 
 ## Documentation Policy
 
-Individual module `README.md` files and the module list above are generated automatically. Never manually edit module READMEs — see [AGENTS.md §6](../AGENTS.md#6-automated-documentation) and `/nix-platform-documenter`.
+Individual module `README.md` files and the module list above are generated automatically. Never manually edit module READMEs — see [AGENTS.md §6](https://github.com/silentnyte/nix-platform/blob/main/AGENTS.md#6-automated-documentation) and `/nix-platform-documenter`.
