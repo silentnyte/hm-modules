@@ -2,6 +2,7 @@
 
 [![built with nix](https://img.shields.io/static/v1?logo=nixos&logoColor=white&label=&message=Built%20with%20Nix&color=41439a)](https://builtwithnix.org)
 [![CI](https://github.com/silentnyte/hm-modules/actions/workflows/ci.yaml/badge.svg)](https://github.com/silentnyte/hm-modules/actions/workflows/ci.yaml)
+[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen.svg)](https://renovatebot.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Reusable Home Manager modules in the `nix-platform` ecosystem. These modules configure user-level applications, interactive shells, development tools, and user services under the `hmModules.*` namespace.
